@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:harpercarroll.ai)",
+      "Bash(open:*)",
+      "Bash(npm install:*)",
+      "Bash(python3:*)",
+      "Bash(vercel ls:*)",
+      "Bash(vercel:*)",
+      "Bash(npx:*)",
+      "Bash(npm i:*)",
+      "Bash(sudo npm:*)",
+      "Bash(npm:*)",
+      "Bash(git:*)"
+    ]
+  }
+}
