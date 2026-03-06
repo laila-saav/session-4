@@ -11,7 +11,8 @@
       "Bash(npm i:*)",
       "Bash(sudo npm:*)",
       "Bash(npm:*)",
-      "Bash(git:*)"
+      "Bash(git:*)",
+      "Bash(gh repo:*)"
     ]
   }
 }
