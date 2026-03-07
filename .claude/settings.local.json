@@ -12,7 +12,8 @@
       "Bash(sudo npm:*)",
       "Bash(npm:*)",
       "Bash(git:*)",
-      "Bash(gh repo:*)"
+      "Bash(gh repo:*)",
+      "Bash(gh auth:*)"
     ]
   }
 }
