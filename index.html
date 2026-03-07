@@ -328,6 +328,183 @@
       font-size: 0.85rem;
     }
 
+    /* Auth Modal */
+    .auth-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .auth-overlay.active {
+      display: flex;
+    }
+
+    .auth-modal {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 16px;
+      padding: 2.5rem;
+      width: 100%;
+      max-width: 420px;
+      margin: 1rem;
+      position: relative;
+    }
+
+    .auth-modal h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--color-blue);
+      margin-bottom: 0.5rem;
+    }
+
+    .auth-modal .auth-subtitle {
+      color: var(--color-text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .auth-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--color-text-muted);
+      line-height: 1;
+    }
+
+    .auth-form label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--color-blue);
+      margin-bottom: 0.35rem;
+    }
+
+    .auth-form input {
+      width: 100%;
+      padding: 0.7rem 0.9rem;
+      border: 1px solid var(--color-border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      margin-bottom: 1rem;
+      transition: border-color 0.2s;
+    }
+
+    .auth-form input:focus {
+      outline: none;
+      border-color: var(--color-blue);
+    }
+
+    .auth-form .btn-auth {
+      width: 100%;
+      padding: 0.8rem;
+      background: var(--color-accent);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .auth-form .btn-auth:hover {
+      background: var(--color-accent-hover);
+    }
+
+    .auth-form .btn-auth:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .auth-toggle {
+      text-align: center;
+      margin-top: 1.25rem;
+      font-size: 0.9rem;
+      color: var(--color-text-muted);
+    }
+
+    .auth-toggle a {
+      color: var(--color-accent);
+      text-decoration: none;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .auth-message {
+      padding: 0.6rem 0.8rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+      display: none;
+    }
+
+    .auth-message.error {
+      display: block;
+      background: #fef2f2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+    }
+
+    .auth-message.success {
+      display: block;
+      background: #f0fdf4;
+      color: #15803d;
+      border: 1px solid #bbf7d0;
+    }
+
+    .btn-signin {
+      color: var(--color-accent);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+
+    .btn-signin:hover {
+      color: var(--color-accent-hover);
+    }
+
+    .user-menu {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .user-email {
+      font-size: 0.85rem;
+      color: var(--color-text-muted);
+    }
+
+    .btn-signout {
+      background: none;
+      border: 1px solid var(--color-border);
+      border-radius: 999px;
+      padding: 0.4rem 1rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--color-text-muted);
+      cursor: pointer;
+      font-family: inherit;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .btn-signout:hover {
+      border-color: var(--color-accent);
+      color: var(--color-accent);
+    }
+
     /* Mobile */
     @media (max-width: 768px) {
       .nav-links {
@@ -376,7 +553,31 @@
       <li><a href="#about">About</a></li>
       <li><a href="#start">Get Started</a></li>
     </ul>
+    <div id="auth-nav">
+      <a class="btn-signin" onclick="openAuth()">Sign In</a>
+    </div>
   </nav>
+
+  <!-- Auth Modal -->
+  <div class="auth-overlay" id="auth-overlay" onclick="if(event.target===this)closeAuth()">
+    <div class="auth-modal">
+      <button class="auth-close" onclick="closeAuth()">&times;</button>
+      <h2 id="auth-title">Sign In</h2>
+      <p class="auth-subtitle" id="auth-subtitle">Welcome back! Enter your details below.</p>
+      <div class="auth-message" id="auth-message"></div>
+      <form class="auth-form" id="auth-form" onsubmit="handleAuth(event)">
+        <label for="auth-email">Email</label>
+        <input type="email" id="auth-email" placeholder="you@example.com" required>
+        <label for="auth-password">Password</label>
+        <input type="password" id="auth-password" placeholder="Your password" required minlength="6">
+        <button type="submit" class="btn-auth" id="auth-submit">Sign In</button>
+      </form>
+      <div class="auth-toggle">
+        <span id="auth-toggle-text">Don't have an account?</span>
+        <a id="auth-toggle-link" onclick="toggleAuthMode()">Sign Up</a>
+      </div>
+    </div>
+  </div>
 
   <div class="hero">
     <div class="hero-text">
@@ -456,5 +657,108 @@
     &copy; 2026 HarperCarroll AI. All rights reserved.
   </footer>
 
+  <!-- Auth UI logic (no dependencies) -->
+  <script>
+    let authMode = 'login';
+
+    function openAuth() {
+      document.getElementById('auth-overlay').classList.add('active');
+      document.getElementById('auth-message').className = 'auth-message';
+      document.getElementById('auth-message').textContent = '';
+      document.getElementById('auth-email').focus();
+    }
+
+    function closeAuth() {
+      document.getElementById('auth-overlay').classList.remove('active');
+      document.getElementById('auth-form').reset();
+      document.getElementById('auth-message').className = 'auth-message';
+    }
+
+    function toggleAuthMode() {
+      authMode = authMode === 'login' ? 'signup' : 'login';
+      const isLogin = authMode === 'login';
+      document.getElementById('auth-title').textContent = isLogin ? 'Sign In' : 'Create Account';
+      document.getElementById('auth-subtitle').textContent = isLogin
+        ? 'Welcome back! Enter your details below.'
+        : 'Start your AI learning journey today.';
+      document.getElementById('auth-submit').textContent = isLogin ? 'Sign In' : 'Sign Up';
+      document.getElementById('auth-toggle-text').textContent = isLogin
+        ? "Don't have an account?"
+        : 'Already have an account?';
+      document.getElementById('auth-toggle-link').textContent = isLogin ? 'Sign Up' : 'Sign In';
+      document.getElementById('auth-message').className = 'auth-message';
+    }
+  </script>
+
+  <!-- Supabase Auth -->
+  <script src="config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script>
+    let sb;
+    try {
+      const cfg = window.__CONFIG__ || {};
+      sb = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY);
+    } catch (e) {
+      console.error('Supabase init failed:', e);
+    }
+
+    async function handleAuth(e) {
+      e.preventDefault();
+      if (!sb) { alert('Auth service unavailable. Please try again later.'); return; }
+
+      const email = document.getElementById('auth-email').value;
+      const password = document.getElementById('auth-password').value;
+      const btn = document.getElementById('auth-submit');
+      const msg = document.getElementById('auth-message');
+
+      btn.disabled = true;
+      btn.textContent = authMode === 'login' ? 'Signing in...' : 'Creating account...';
+
+      let result;
+      if (authMode === 'signup') {
+        result = await sb.auth.signUp({ email, password });
+      } else {
+        result = await sb.auth.signInWithPassword({ email, password });
+      }
+
+      btn.disabled = false;
+      btn.textContent = authMode === 'login' ? 'Sign In' : 'Sign Up';
+
+      if (result.error) {
+        msg.className = 'auth-message error';
+        msg.textContent = result.error.message;
+      } else if (authMode === 'signup' && result.data?.user?.identities?.length === 0) {
+        msg.className = 'auth-message error';
+        msg.textContent = 'An account with this email already exists.';
+      } else if (authMode === 'signup' && !result.data.session) {
+        msg.className = 'auth-message success';
+        msg.textContent = 'Check your email to confirm your account!';
+      } else {
+        closeAuth();
+      }
+    }
+
+    function updateNav(session) {
+      const nav = document.getElementById('auth-nav');
+      if (session) {
+        const email = session.user.email;
+        nav.innerHTML = '<div class="user-menu">'
+          + '<span class="user-email">' + email + '</span>'
+          + '<button class="btn-signout" onclick="handleSignOut()">Sign Out</button>'
+          + '</div>';
+      } else {
+        nav.innerHTML = '<a class="btn-signin" onclick="openAuth()">Sign In</a>';
+      }
+    }
+
+    async function handleSignOut() {
+      if (sb) await sb.auth.signOut();
+    }
+
+    if (sb) {
+      sb.auth.onAuthStateChange((_event, session) => updateNav(session));
+      sb.auth.getSession().then(({ data: { session } }) => updateNav(session));
+    }
+  </script>
 </body>
 </html>
